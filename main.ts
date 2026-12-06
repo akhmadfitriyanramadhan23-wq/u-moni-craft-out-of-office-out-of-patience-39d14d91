@@ -15,7 +15,7 @@ const length = [...ENTRY].length;
 if (length < 1 || length > MAX_CHARS) {
   throw new Error(`entry must be 1-${MAX_CHARS} characters, got ${length}`);
 }
-if (ENTRY.includes("\n") || ENTRY.trim() !== ENTRY) {
+if (ENTRY.includes("\n") || ENTRY.includes("\r") || ENTRY.trim() !== ENTRY) {
   throw new Error("entry must be a single line with no surrounding whitespace");
 }
 
